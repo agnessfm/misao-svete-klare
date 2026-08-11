@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misao svete Klare</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif; background: linear-gradient(135deg,#fff8e7,#f3e8cf);
+    color: #4a3925; padding: 20px;
+  }
+  .card {
+    width: min(92vw, 520px); min-height: 560px; background: rgba(255,255,255,.9);
+    border-radius: 28px; padding: 35px 25px; text-align: center;
+    box-shadow: 0 12px 35px rgba(70,50,20,.18); display:flex; flex-direction:column;
+    justify-content:center;
+  }
+  .cross { font-size: 38px; margin-bottom: 10px; }
+  h1 { font-size: 28px; margin: 5px 0 8px; }
+  .subtitle { font-family: Arial,sans-serif; font-size: 14px; opacity:.7; margin-bottom:35px; }
+  #thought {
+    font-size: 24px; line-height: 1.55; min-height: 190px; display:flex;
+    align-items:center; justify-content:center; padding:15px;
+  }
+  button {
+    border:0; border-radius: 50px; padding: 16px 30px; font-size:17px;
+    font-weight:bold; color:white; background:#8a6a3f; cursor:pointer;
+    box-shadow:0 6px 15px rgba(70,50,20,.2);
+  }
+  button:active { transform:scale(.97); }
+  .small { margin-top:20px; font: 13px Arial,sans-serif; opacity:.55; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="cross">✝︎</div>
+  <h1>Misao svete Klare</h1>
+  <div class="subtitle">Dodirni gumb i primi misao za danas</div>
+  <div id="thought">✨</div>
+  <button onclick="newThought()">PRIMI MISАO</button>
+  <div class="small">Svaki pritisak donosi drugu misao.</div>
+</div>
+
+<script>
+const thoughts = [
+"„Ljubi Boga, služi mu i čuvaj ga u svome srcu.“",
+"„Gledaj, razmatraj, promatraj i želi nasljedovati Krista.“",
+"„Gledaj u Krista kao u ogledalo svoga života.“",
+"„Ne boj se, kćeri, jer Gospodin će biti s tobom.“",
+"„Ljubi Onoga koji je potpuno predao sebe za tebe.“",
+"„Prigrli siromašnoga Krista i slijedi ga poniznim srcem.“",
+"„Ne dopusti da te išta rastavi od ljubavi prema Kristu.“",
+"„Stavi svoj um, svoju dušu i svoje srce pred ogledalo vječnosti.“",
+"„Krist je ogledalo u kojem možeš vidjeti ljepotu svoga poziva.“",
+"„Gledaj siromašnoga Krista, prezrenoga i raspetoga, i slijedi ga.“",
+"„Ne gledaj na ono što je teško, nego na Onoga koji te poziva.“",
+"„Ako s Njim trpiš, s Njim ćeš se i radovati.“",
+"„Vjeruj čvrsto i bez sumnje da ćeš zadobiti ono čemu se nadaš.“",
+"„Neka te ništa ne plaši i ništa ne uznemiruje.“",
+"„Blagoslovljen budi, Gospodine, jer si me stvorio.“",
+"„Neka te ljubav prema Kristu vodi više od svega drugoga.“",
+"„Promatraj Krista, jer On je put kojim trebaš hoditi.“",
+"„U tišini srca pronađi Onoga koji te ljubi.“",
+"„Ostani čvrsta u svetoj službi i ne skreći s puta.“",
+"„Budi vjerna u malome i potpuno se predaj Gospodinu.“",
+"„Tko ljubi Boga, ne može ostati bez nade.“",
+"„Neka tvoje srce bude prebivalište za Krista.“",
+"„Položi svoju nadu u Boga i ne boj se.“",
+"„Krist je tvoje bogatstvo, tvoja sigurnost i tvoja radost.“",
+"„Ne traži veličinu u svijetu, nego dubinu u ljubavi.“",
+"„Ostani uz Krista i nikada se nemoj odvojiti od Njega.“",
+"„U siromaštvu pronađi slobodu, a u Kristu svoje sve.“",
+"„Neka ti križ ne bude kamen spoticanja, nego put prema ljubavi.“",
+"„S ljubavlju gledaj Onoga koji je iz ljubavi darovao svoj život za tebe.“",
+"„Idi sigurna, radosna i bez straha putem kojim te Gospodin poziva.“"
+];
+
+let last = -1;
+function newThought() {
+  let n;
+  do { n = Math.floor(Math.random() * thoughts.length); } while (n === last && thoughts.length > 1);
+  last = n;
+  document.getElementById("thought").textContent = thoughts[n];
+}
+newThought();
+</script>
+</body>
+</html>
